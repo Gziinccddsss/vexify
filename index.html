@@ -63,7 +63,7 @@
 }
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px;background:var(--fundo)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px;background:var(--fundo)}
 body{margin:0;background:var(--fundo);color:var(--tinta);font:16px/1.6 var(--texto);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img,svg{max-width:100%}
 a{color:inherit}
@@ -332,7 +332,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .leg li{display:inline-flex;align-items:center;gap:6px}
 .leg .pill{width:22px;height:12px;border-radius:99px;background:rgba(46,230,166,.15);border:1px solid rgba(46,230,166,.5)}
 .leg li:nth-child(2) svg{color:var(--violeta-2)}.leg li:nth-child(3) svg{color:var(--menta)}
-.set-trilho{margin-inline:calc(-1*max(20px,4vw));padding-inline:max(20px,4vw);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(20px,4vw);overscroll-behavior-x:contain;scrollbar-width:none}
+.set-trilho{width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
 .set-trilho::-webkit-scrollbar{display:none}
 .set-trilho:focus-visible{outline-offset:-2px}
 .set-lista{display:grid;grid-auto-flow:column;grid-auto-columns:min(80%,300px);gap:12px;margin:0;padding:4px 0 8px;list-style:none}
@@ -349,7 +349,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .setor-mais a{display:flex;flex-direction:column;justify-content:center;gap:8px;height:100%;min-height:44px;padding:24px 20px;text-decoration:none;color:var(--apoio);font-size:15px;border-radius:var(--raio)}
 .setor-mais b{font:700 18px var(--titulo);color:var(--tinta)}
 .dica{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:var(--fraco);margin-top:8px}
-@media(min-width:861px){.set-trilho{margin-inline:0;padding-inline:0;overflow:visible}.set-lista{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.setor-mais{display:none}.dica{display:none}}
+@media(min-width:861px){.set-trilho{overflow:visible}.set-lista{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.setor-mais{display:none}.dica{display:none}}
 @media(prefers-reduced-motion:no-preference){.set-trilho{scroll-behavior:smooth}}
 
 /* celular: menos rolagem, mais visual */
@@ -359,7 +359,7 @@ a,button{-webkit-tap-highlight-color:transparent}
   h2{font-size:clamp(26px,7.4vw,48px);text-wrap:balance}
   .lado.esq{display:none}
   .cel{max-width:250px}
-  .abas{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;margin-inline:-20px;padding-inline:20px;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .abas{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;justify-content:flex-start;max-width:100%;scroll-snap-type:x mandatory;scrollbar-width:none}
   .abas::-webkit-scrollbar{display:none}
   .abas button{flex:none;scroll-snap-align:start}
   .faq summary{padding:14px 18px;font-size:16px}
@@ -395,6 +395,12 @@ a,button{-webkit-tap-highlight-color:transparent}
 .rodape a{padding-block:12px}
 body:has(.aviso:not([hidden])) .barra-wa{display:none}
 
+/* celular: nada passa da largura da tela (Safari antigo ignora overflow-x:clip) */
+@media(max-width:860px){
+  html,body{overflow-x:hidden;max-width:100%}
+  main,section,footer,.wrap{max-width:100%}
+  section,footer{overflow-x:hidden}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
